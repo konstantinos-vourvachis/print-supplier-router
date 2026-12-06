@@ -1,0 +1,27 @@
+{
+  "id": "13_messy_prose",
+  "title": "Free-form emails, a withdrawn price and an all-in PDF quote",
+  "description": "Northwind writes prose with a quoted reply underneath. Brightpress mentions an earlier, withdrawn price (€0.0390) before the real one (€0.0450). Cardinal only gives one all-in price, so no unit price, setup or shipping can be read.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.txt"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "15_qualified_charges",
+  "title": "Shipping quoted per carton, not as a flat fee",
+  "description": "Brightpress writes 'Shipping: EUR 12.00 per carton (5 cartons)', i.e. EUR 60, not EUR 12. Read as a flat fee it looks cheapest (EUR 212 vs EUR 255); the true total is EUR 260. This fixture was added after ad-hoc probing found the extractor reading such amounts as flat fees.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

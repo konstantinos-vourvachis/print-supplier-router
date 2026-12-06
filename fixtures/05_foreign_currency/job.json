@@ -1,0 +1,27 @@
+{
+  "id": "05_foreign_currency",
+  "title": "USD quote is flagged, not converted",
+  "description": "Brightpress quotes in USD with a $300 setup fee. The first version only compares EUR, so it is flagged for review instead of being compared. A naive unit-price baseline compares $0.0450 to €0.0460 as if they were the same unit.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

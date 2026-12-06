@@ -1,0 +1,11 @@
+From: Northwind Print Sales <sales@northwindprint.example>
+To: purchasing@printhub.example
+Subject: Re: quote request
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hi,
+
+Happy to quote. We can do 5,000 cards at €0.0460 each, setup is free, shipping €35 and you'd have them by 20 January 2027.
+
+On Sat, Jan 2, 2027 you wrote:
+> Please quote 5,000 business cards, price target €0.0400 each, delivery before 15 January

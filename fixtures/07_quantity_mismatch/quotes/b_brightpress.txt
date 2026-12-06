@@ -1,0 +1,11 @@
+From: Brightpress Sales <sales@brightpress.example>
+To: purchasing@printhub.example
+Subject: Offer
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hi,
+
+We can offer 2,500 business cards at €0.0360 each; setup €0, shipping €20. Delivery 14 January 2027.
+Unfortunately we have no capacity for a 5,000 run this month.
+
+Brightpress

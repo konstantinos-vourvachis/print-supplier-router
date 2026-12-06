@@ -1,0 +1,10 @@
+From: Cardinal Graphics Sales <sales@cardinalgraphics.example>
+To: purchasing@printhub.example
+Subject: Business cards offer
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hello,
+
+We can print 5,000 business cards at €0.0460 each, no setup fee, shipping €25.00. We deliver by 12 January 2027.
+
+Cardinal Graphics

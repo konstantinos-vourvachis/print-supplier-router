@@ -1,0 +1,16 @@
+From: Northwind Print Sales <sales@northwindprint.example>
+To: purchasing@printhub.example
+Subject: Your enquiry - business cards
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Dear buyer,
+
+Quotation for 5,000 pcs business cards:
+
+Unit price: EUR 0.0400 per piece
+Setup fee: EUR 0.00
+Shipping: EUR 30.00
+Delivery: 17 January 2027
+
+Kind regards,
+Northwind Print

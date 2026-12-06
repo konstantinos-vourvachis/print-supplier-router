@@ -1,0 +1,14 @@
+From: Cardinal Graphics Sales <sales@cardinalgraphics.example>
+To: purchasing@printhub.example
+Subject: Quote
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hello,
+
+Quantity: 5,000 pcs
+Unit price: EUR 0.0460 per piece
+Setup fee: EUR 0.00
+Shipping: EUR 28.00
+Delivery: 18 January 2027
+
+Cardinal Graphics

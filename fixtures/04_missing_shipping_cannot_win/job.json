@@ -1,0 +1,27 @@
+{
+  "id": "04_missing_shipping_cannot_win",
+  "title": "Shipping 'TBC': cannot win even if shipping were free",
+  "description": "Brightpress writes shipping 'TBC'. Even at €0 shipping its total (€250) is above Northwind's (€230), so it cannot win and the recommendation is firm.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.txt"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.csv"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

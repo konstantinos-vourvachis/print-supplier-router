@@ -1,0 +1,27 @@
+{
+  "id": "06_late_cheapest",
+  "title": "Cheapest offer misses the deadline",
+  "description": "Northwind is cheapest in total and per unit but promises delivery on 21 Jan; the deadline is 15 Jan.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-15",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.pdf"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.csv"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.txt"
+    }
+  ]
+}

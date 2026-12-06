@@ -1,0 +1,27 @@
+{
+  "id": "10_lead_time_relative",
+  "title": "Lead times instead of dates",
+  "description": "Northwind says '10 working days from order confirmation' (computed from the 4 Jan order date = 18 Jan, exactly on the deadline). Brightpress counts from artwork approval, which has no date, so it is flagged.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-18",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.txt"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.pdf"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.csv"
+    }
+  ]
+}

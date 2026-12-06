@@ -1,0 +1,27 @@
+{
+  "id": "02b_deadline_relaxed",
+  "title": "Relaxed deadline: the winner changes",
+  "description": "Same three quotes as 02a, deadline moved to 22 Jan. Brightpress now qualifies and wins. Change the deadline in the UI to flip between the two.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

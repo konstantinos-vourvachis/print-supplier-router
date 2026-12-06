@@ -1,0 +1,27 @@
+{
+  "id": "08_price_basis_and_decimal_comma",
+  "title": "Per-1,000 pricing, decimal commas and a big setup fee",
+  "description": "Three different price conventions: €44.00 per 1,000 in a semicolon CSV with decimal commas; €48.50 per 1,000 in an email; '0,0420 € each' with a €1.250,00 setup fee in a PDF. The lowest unit price (Cardinal) is the most expensive total.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "02a_deadline_tight",
+  "title": "Tight deadline: the cheapest supplier is too late",
+  "description": "Brightpress is cheapest overall (€240) but delivers on 19 Jan. With a 14 Jan deadline it is excluded and Cardinal wins. Same quotes as 02b.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-14",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

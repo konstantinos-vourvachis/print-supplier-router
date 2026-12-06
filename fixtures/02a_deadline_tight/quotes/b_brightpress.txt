@@ -1,0 +1,11 @@
+From: Brightpress Sales <sales@brightpress.example>
+To: purchasing@printhub.example
+Subject: Re: business cards 5,000
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hi,
+
+We can print 5,000 business cards at €0.0380 each. The one-off setup fee is €20.00 and shipping is €30.00. Earliest delivery is 19 January 2027.
+
+Best,
+Brightpress

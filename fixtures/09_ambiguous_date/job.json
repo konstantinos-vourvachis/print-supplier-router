@@ -1,0 +1,27 @@
+{
+  "id": "09_ambiguous_date",
+  "title": "03/02/2027: day-first or month-first?",
+  "description": "Brightpress writes its delivery date as 03/02/2027, which is 3 Feb or 2 Mar. Both are after the deadline, but the tool does not guess; it flags the date and the offer stays in review.",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

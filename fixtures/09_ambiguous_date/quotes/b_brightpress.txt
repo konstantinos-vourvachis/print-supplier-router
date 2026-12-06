@@ -1,0 +1,14 @@
+From: Brightpress Sales <sales@brightpress.example>
+To: purchasing@printhub.example
+Subject: Quote
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hello,
+
+Unit price: €0.0410 each
+Setup fee: €0.00
+Shipping: €30.00
+Quantity: 5,000 pcs
+Delivery date: 03/02/2027
+
+Brightpress

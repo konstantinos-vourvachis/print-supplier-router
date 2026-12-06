@@ -1,0 +1,27 @@
+{
+  "id": "03_missing_shipping_could_win",
+  "title": "Shipping not stated: the cheaper-looking offer stays unknown",
+  "description": "Brightpress's quote has no shipping line. It is NOT treated as free: its known cost (€200) is below Northwind's total (€270), so the recommendation is provisional until shipping is entered. Try entering €85 (the real figure).",
+  "product": "Business cards, 85x55 mm, 350 gsm silk, 4/4 colour",
+  "quantity": 5000,
+  "currency": "EUR",
+  "order_date": "2027-01-04",
+  "deadline": "2027-01-22",
+  "quotes": [
+    {
+      "id": "A",
+      "name": "Northwind Print",
+      "file": "quotes/a_northwind_print.csv"
+    },
+    {
+      "id": "B",
+      "name": "Brightpress",
+      "file": "quotes/b_brightpress.txt"
+    },
+    {
+      "id": "C",
+      "name": "Cardinal Graphics",
+      "file": "quotes/c_cardinal_graphics.pdf"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "decision": "firm:B",
+  "actual_best": "B",
+  "quotes": {
+    "A": {
+      "format": "csv",
+      "fields": {
+        "unit_price": "0.0410",
+        "setup_fee": "0.00",
+        "shipping": "45.00",
+        "currency": "EUR",
+        "quantity": 5000,
+        "delivery_date": "2027-01-12"
+      },
+      "actual_total": "250.00",
+      "actual_eligible": true
+    },
+    "B": {
+      "format": "email",
+      "fields": {
+        "unit_price": "0.0380",
+        "setup_fee": "20.00",
+        "shipping": "30.00",
+        "currency": "EUR",
+        "quantity": 5000,
+        "delivery_date": "2027-01-19"
+      },
+      "actual_total": "240.00",
+      "actual_eligible": true
+    },
+    "C": {
+      "format": "pdf",
+      "fields": {
+        "unit_price": "0.0440",
+        "setup_fee": "0.00",
+        "shipping": "25.00",
+        "currency": "EUR",
+        "quantity": 5000,
+        "delivery_date": "2027-01-13"
+      },
+      "actual_total": "245.00",
+      "actual_eligible": true
+    }
+  }
+}

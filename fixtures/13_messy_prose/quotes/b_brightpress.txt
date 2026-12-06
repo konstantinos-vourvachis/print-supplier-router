@@ -1,0 +1,10 @@
+From: Brightpress Sales <sales@brightpress.example>
+To: purchasing@printhub.example
+Subject: Updated quote
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hello,
+
+Following up on our earlier offer of €0.0390 each (now withdrawn), the revised price is €0.0450 each for 5,000 pieces. Setup €0.00, shipping €32.00, delivery 19 January 2027.
+
+Brightpress

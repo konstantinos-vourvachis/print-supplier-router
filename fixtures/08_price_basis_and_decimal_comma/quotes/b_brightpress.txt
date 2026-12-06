@@ -1,0 +1,14 @@
+From: Brightpress Sales <sales@brightpress.example>
+To: purchasing@printhub.example
+Subject: Quote for business cards
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hello,
+
+Quantity: 5,000
+Price: €48.50 per 1,000 cards
+Setup: €120
+Shipping: EUR 30
+Delivery: Jan 19, 2027
+
+Brightpress

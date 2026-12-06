@@ -1,0 +1,16 @@
+From: Brightpress Sales <sales@brightpress.example>
+To: purchasing@printhub.example
+Subject: Quote 5,000 business cards
+Date: Fri, 01 Jan 2027 10:12:00 +0000
+
+Hello,
+
+Here is our price for the 5,000 cards:
+
+Unit price: EUR 0.0400 per piece
+Setup fee: EUR 0.00
+Delivery: 16 January 2027
+
+Please send us the delivery address and we will confirm.
+
+Brightpress
