@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print supplier router</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --mute:#667085; --line:#e4e7ec;
+          --ok:#067647; --okbg:#ecfdf3; --bad:#b42318; --badbg:#fef3f2; --warn:#b54708; --warnbg:#fffaeb; --acc:#175cd3; --accbg:#eff4ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#101828; color:#fff; padding:12px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  select, input { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; }
+  header select { min-width:380px; }
+  main { max-width:1280px; margin:0 auto; padding:18px 24px 60px; }
+  .jobbar { display:flex; gap:22px; flex-wrap:wrap; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  .jobbar b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--mute); font-weight:600; }
+  .desc { color:var(--mute); margin:10px 2px 14px; }
+  .banner { border-radius:10px; padding:14px 18px; margin-bottom:10px; border:1px solid; }
+  .banner h2 { margin:0 0 4px; font-size:17px; }
+  .banner ul { margin:6px 0 0 18px; padding:0; }
+  .banner.firm { background:var(--okbg); border-color:#abefc6; }
+  .banner.provisional, .banner.review { background:var(--warnbg); border-color:#fedf89; }
+  .banner.none { background:var(--badbg); border-color:#fecdca; }
+  .baseline { background:var(--accbg); border:1px solid #b2ccff; border-radius:10px; padding:10px 16px; margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:14px; }
+  .offer { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .offer.winner { border:2px solid var(--ok); }
+  .offer.excluded { opacity:.97; }
+  .oh { padding:12px 14px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; border-bottom:1px solid var(--line); }
+  .oh h3 { margin:0; font-size:15px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:99px; font-size:11px; font-weight:600; border:1px solid; }
+  .b-eligible { color:var(--ok); background:var(--okbg); border-color:#abefc6; }
+  .b-excluded { color:var(--bad); background:var(--badbg); border-color:#fecdca; }
+  .b-review { color:var(--warn); background:var(--warnbg); border-color:#fedf89; }
+  .b-fmt { color:var(--mute); background:#f2f4f7; border-color:var(--line); margin-left:4px; }
+  .total { font-size:22px; font-weight:700; padding:10px 14px 2px; }
+  .total.unknown { color:var(--warn); font-size:17px; }
+  .sub { color:var(--mute); padding:0 14px 8px; font-size:12.5px; }
+  .why { margin:0; padding:8px 14px 10px 30px; border-top:1px solid var(--line); background:#fcfcfd; }
+  .why li { margin:3px 0; }
+  .why li.exclude { color:var(--bad); } .why li.review { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:7px 14px; border-top:1px solid var(--line); vertical-align:top; }
+  td.k { width:112px; color:var(--mute); white-space:nowrap; }
+  .val { font-weight:600; }
+  .val.missing { color:var(--warn); } .val.review { color:var(--warn); }
+  .src { display:block; margin-top:3px; font:11.5px ui-monospace,Menlo,Consolas,monospace; color:#475467; background:#f2f4f7; padding:2px 6px; border-radius:4px; word-break:break-word; }
+  .meta { font-size:11.5px; color:var(--mute); margin-top:2px; }
+  .note { font-size:11.5px; color:var(--warn); margin-top:2px; }
+  .buyer { color:var(--acc); }
+  button { font:inherit; font-size:12px; padding:2px 9px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { border-color:#98a2b3; }
+  button.primary { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .edit { display:flex; gap:6px; align-items:center; margin-top:4px; }
+  .edit input { width:150px; }
+  .err { color:var(--bad); font-size:12px; margin-top:3px; }
+  .link { background:none; border:none; color:var(--acc); padding:0; text-decoration:underline; }
+  dialog { border:1px solid var(--line); border-radius:10px; max-width:820px; width:90%; }
+  dialog pre { white-space:pre-wrap; font:12px ui-monospace,Menlo,monospace; max-height:60vh; overflow:auto; background:#f2f4f7; padding:10px; border-radius:6px; }
+  footer { color:var(--mute); font-size:12px; margin-top:22px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Print supplier router</h1>
+  <select id="scenario" aria-label="Scenario"></select>
+  <button id="reset" title="Remove all buyer corrections in this scenario">Reset corrections</button>
+</header>
+<main>
+  <div class="jobbar" id="jobbar"></div>
+  <p class="desc" id="desc"></p>
+  <div id="banner"></div>
+  <div id="baseline"></div>
+  <div class="grid" id="offers"></div>
+  <footer>Arithmetic, eligibility and ranking are deterministic Python (Decimal). A missing charge stays <b>unknown</b>, never 0. Source text under each value is quoted from the supplier document.</footer>
+</main>
+<dialog id="dlg"><div style="display:flex;justify-content:space-between"><b id="dlgtitle"></b><button onclick="dlg.close()">Close</button></div><pre id="dlgtext"></pre></dialog>
+<script>
+const $ = s => document.querySelector(s);
+const dlg = $('#dlg');
+let S = { scenario: null, deadline: null, data: null, editing: null, error: null };
+const SYM = { EUR: '€', USD: '$', GBP: '£' };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const eur = (x, cur) => (SYM[cur] || cur + ' ') + Number(x).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+async function boot() {
+  const list = await api('/api/scenarios');
+  const sel = $('#scenario');
+  sel.innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(s.id.replace(/_/g, ' '))} - ${esc(s.title)}</option>`).join('');
+  const first = location.hash.slice(1);
+  S.scenario = list.find(s => s.id === first) ? first : list[0].id;
+  sel.value = S.scenario;
+  sel.onchange = () => { S.scenario = sel.value; S.deadline = null; S.editing = null; location.hash = S.scenario; refresh(); };
+  $('#reset').onclick = async () => { await api('/api/reset', { scenario: S.scenario }); refresh(); };
+  refresh();
+}
+
+async function refresh() {
+  const q = new URLSearchParams({ scenario: S.scenario });
+  if (S.deadline) q.set('deadline', S.deadline);
+  S.data = await api('/api/evaluate?' + q);
+  render();
+}
+
+function fieldRow(o, f) {
+  const cur = o.fields.currency.value;
+  const isMoney = ['unit_price', 'setup_fee', 'shipping'].includes(f.name);
+  let shown;
+  if (f.status === 'ok') shown = isMoney && cur ? `${esc(f.value)} ${esc(cur)}${f.name === 'unit_price' ? ' / unit' : ''}` : esc(f.value);
+  else if (f.status === 'missing') shown = 'UNKNOWN - not stated';
+  else shown = 'NEEDS REVIEW';
+  const key = o.supplier + '/' + f.name;
+  const editing = S.editing === key;
+  let src = '';
+  const srcBase = f.original || f;
+  if (srcBase.source_text) src = `<span class="src" title="${esc(srcBase.loc)}">${esc(srcBase.source_text)}</span>`;
+  if (srcBase.context) src += `<div class="meta">header: ${esc(srcBase.context)}</div>`;
+  const loc = srcBase.loc ? `<div class="meta">${esc(srcBase.loc)}</div>` : '';
+  const notes = (f.original ? [] : f.notes).map(n => `<div class="note">${esc(n)}</div>`).join('');
+  let buyer = '';
+  if (f.method === 'buyer') {
+    const was = f.original.status === 'ok' ? f.original.value : (f.original.status === 'missing' ? 'unknown' : 'flagged');
+    buyer = `<div class="meta buyer">Corrected by buyer (extracted: ${esc(was)}) <button class="link" data-revert="${esc(key)}">revert</button></div>`;
+  } else if (f.method === 'llm') {
+    buyer = `<div class="meta">located by LLM, value parsed by rules</div>`;
+  }
+  const edit = editing
+    ? `<div class="edit"><input id="inp" value="${esc(f.status === 'ok' ? f.value : '')}" placeholder="${f.name === 'delivery_date' ? 'YYYY-MM-DD' : 'value'}"><button class="primary" data-save="${esc(key)}">Save</button><button data-cancel>Cancel</button></div>${S.error ? `<div class="err">${esc(S.error)}</div>` : ''}`
+    : `<button data-edit="${esc(key)}" style="margin-top:4px">Correct</button>`;
+  return `<tr><td class="k">${esc(f.label)}</td><td><span class="val ${f.status}">${shown}</span>${src}${loc}${notes}${buyer}${edit}</td></tr>`;
+}
+
+function render() {
+  const d = S.data, j = d.job, rec = d.recommendation;
+  $('#jobbar').innerHTML = `
+    <div><b>Product</b>${esc(j.product)}</div><div><b>Quantity</b>${j.quantity.toLocaleString()}</div>
+    <div><b>Currency</b>${esc(j.currency)} only</div><div><b>Order date</b>${esc(j.order_date)}</div>
+    <div><b>Deadline (what-if)</b><input type="date" id="deadline" value="${esc(j.deadline)}">
+      ${j.deadline !== j.default_deadline ? `<button id="dlreset">back to ${esc(j.default_deadline)}</button>` : ''}</div>`;
+  $('#deadline').onchange = e => { S.deadline = e.target.value || null; refresh(); };
+  if ($('#dlreset')) $('#dlreset').onclick = () => { S.deadline = null; refresh(); };
+  $('#desc').textContent = (S.data.job.description || '');
+
+  const tag = { firm: 'Recommendation', provisional: 'Provisional recommendation', review: 'No recommendation yet', none: 'No eligible offer' }[rec.status];
+  $('#banner').innerHTML = `<div class="banner ${rec.status}"><h2>${esc(tag)}</h2><div>${esc(rec.headline)}</div>
+    ${rec.blockers.length ? `<ul>${rec.blockers.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div>`;
+
+  const b = d.baseline;
+  $('#baseline').innerHTML = b ? `<div class="baseline"><b>Cheapest-unit-price baseline:</b> ${esc(b.name)} (${esc(b.supplier)}) at ${esc((SYM[j.currency]||'') + b.unit_price)} / unit.
+     ${b.agrees_with_recommendation ? 'Agrees with the recommendation.' : '<b>Disagrees.</b> ' + esc(b.verdict)}</div>` : '';
+
+  $('#offers').innerHTML = d.offers.map(o => {
+    const win = rec.supplier === o.supplier && o.status === 'eligible';
+    const total = o.total_display ? `<div class="total">${esc(o.total_display)}</div>`
+      : o.full_cost ? `<div class="total unknown">Not eligible <span style="font-weight:400;color:var(--mute);font-size:14px">(would be ${esc(eur(o.full_cost, j.currency))})</span></div>`
+      : `<div class="total unknown">Total unknown</div>`;
+    const sub = o.breakdown ? `<div class="sub">${esc(o.breakdown)}${o.delta_vs_best ? ' &middot; +' + esc(eur(o.delta_vs_best, j.currency)) + ' vs best' : ''}</div>` : '<div class="sub">&nbsp;</div>';
+    const why = o.reasons.length ? `<ul class="why">${o.reasons.map(r => `<li class="${r.kind}"><b>${r.kind === 'exclude' ? 'Excluded:' : 'Review:'}</b> ${esc(r.text)}</li>`).join('')}</ul>` : '';
+    return `<section class="offer ${o.status} ${win ? 'winner' : ''}">
+      <div class="oh"><div><h3>${esc(o.name)} (${esc(o.supplier)})${win ? ' &#9733;' : ''}</h3>
+        <span class="badge b-${o.status}">${o.status}${o.rank ? ' #' + o.rank : ''}</span><span class="badge b-fmt">${esc(o.format)}</span></div>
+        <button data-source="${esc(o.supplier)}">View source</button></div>
+      ${total}${sub}${why}
+      <table>${Object.values(o.fields).map(f => fieldRow(o, f)).join('')}</table></section>`;
+  }).join('');
+
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { S.editing = b.dataset.edit; S.error = null; render(); setTimeout(() => $('#inp')?.focus(), 0); });
+  document.querySelectorAll('[data-cancel]').forEach(b => b.onclick = () => { S.editing = null; S.error = null; render(); });
+  document.querySelectorAll('[data-save]').forEach(b => b.onclick = async () => {
+    const [sup, field] = b.dataset.save.split('/');
+    try { await api('/api/correct', { scenario: S.scenario, supplier: sup, field, value: $('#inp').value }); S.editing = null; S.error = null; refresh(); }
+    catch (e) { S.error = e.message; render(); }
+  });
+  document.querySelectorAll('[data-revert]').forEach(b => b.onclick = async () => {
+    const [sup, field] = b.dataset.revert.split('/');
+    await api('/api/correct', { scenario: S.scenario, supplier: sup, field, value: null }); refresh();
+  });
+  document.querySelectorAll('[data-source]').forEach(b => b.onclick = async () => {
+    const r = await api(`/api/source?scenario=${S.scenario}&supplier=${b.dataset.source}`);
+    $('#dlgtitle').textContent = `${r.path} (${r.format}${r.format === 'pdf' ? ', text as extracted' : ''})`; $('#dlgtext').textContent = r.text; dlg.showModal();
+  });
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+-r requirements.txt
+# Only needed to regenerate the synthetic PDF fixtures (tools/generate_fixtures.py).
+reportlab>=4

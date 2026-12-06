@@ -1,0 +1,2 @@
+# Runtime: only needed to read PDF quotes when the `pdftotext` CLI (poppler) is absent.
+pypdf>=4
